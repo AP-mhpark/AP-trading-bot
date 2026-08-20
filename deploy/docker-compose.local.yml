@@ -1,0 +1,11 @@
+services:
+  postgres:
+    container_name: trading-bot-pg-local
+    ports:
+      - "5433:5432"
+    volumes:
+      - trading-bot-pg-local-data:/var/lib/postgresql/data
+
+volumes:
+  trading-bot-pg-local-data:
+    name: trading-bot-pg-local-data

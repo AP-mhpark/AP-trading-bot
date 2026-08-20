@@ -1,0 +1,11 @@
+services:
+  postgres:
+    container_name: trading-bot-pg-staging
+    ports:
+      - "5434:5432"
+    volumes:
+      - trading-bot-pg-staging-data:/var/lib/postgresql/data
+
+volumes:
+  trading-bot-pg-staging-data:
+    name: trading-bot-pg-staging-data

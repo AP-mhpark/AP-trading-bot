@@ -1,6 +1,8 @@
 # secrets
 .env
 .env.local
+.env.staging
+.env.production
 
 # Go
 engine/bin/
