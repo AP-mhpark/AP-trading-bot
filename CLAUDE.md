@@ -47,6 +47,7 @@
 - `engine/`: Go로 작성된 매매 엔진 (시세 수신, 주문 처리, 리스크 체크 등)
 - `dashboard/`: Next.js/React 기반 대시보드
 - `docs/`: 설계 문서, 운영 가이드
+- `deploy/`: 환경별(local/staging/production) Docker Compose 설정과 실행 스크립트
 - 각 폴더의 역할이 섞이지 않도록 유지한다 (예: 엔진 로직을 대시보드 쪽에 두지 않음).
 
 ## 테스트 규칙
@@ -67,3 +68,4 @@
 ## 환경 분리
 - local / staging(모의투자) / production(실거래) 환경을 명확히 분리한다.
 - production(실거래) 환경 배포는 별도 승인 절차를 거친다.
+- 단일 로컬(WSL) 머신에서 3단계를 운영하므로, Docker Compose로 Postgres를 환경별로 격리하고 실행 스크립트 레벨에서 production만 별도 확인 절차를 거친다. 세부 설계는 `docs/design/002-environment-separation.md` 참고.
