@@ -1,0 +1,18 @@
+# secrets
+.env
+.env.local
+
+# Go
+engine/bin/
+*.exe
+*.test
+*.out
+
+# Node / Next.js
+dashboard/node_modules/
+dashboard/.next/
+dashboard/out/
+*.log
+
+# OS
+.DS_Store
