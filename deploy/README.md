@@ -19,10 +19,12 @@
 ./run-production.sh   # 확인 프롬프트에서 yes 입력 필요
 ```
 
+환경별로 Docker Compose 프로젝트명을 `trading-bot-<env>`로 분리해 컨테이너/네트워크가 서로 겹치거나 덮어쓰지 않도록 한다 (모든 환경을 동시에 띄워도 안전).
+
 ## 정리
 
 ```bash
-docker compose --env-file ../.env.local -f docker-compose.yml -f docker-compose.local.yml down -v
+docker compose -p trading-bot-local --env-file ../.env.local -f docker-compose.yml -f docker-compose.local.yml down -v
 ```
 
-(staging/production도 동일한 방식, 파일명만 교체)
+(staging/production도 동일한 방식, `-p`와 파일명만 교체)

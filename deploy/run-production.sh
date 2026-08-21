@@ -17,7 +17,7 @@ if [ "$CONFIRM" != "yes" ]; then
   exit 1
 fi
 
-docker compose --env-file "$ENV_FILE" -f docker-compose.yml -f "docker-compose.${ENV_NAME}.yml" up -d
+docker compose -p "trading-bot-${ENV_NAME}" --env-file "$ENV_FILE" -f docker-compose.yml -f "docker-compose.${ENV_NAME}.yml" up -d
 
 echo ""
 echo "Postgres(${ENV_NAME}) 기동 완료."
